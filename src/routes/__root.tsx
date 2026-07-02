@@ -64,7 +64,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Boutique gym in Buruburu, Nairobi. Classes 6 days a week, certified coaches, nutrition shop and easy WhatsApp booking. From KES 400/day.",
       },
       { name: "author", content: "Encore Fitness Studio" },
-      { property: "og:title", content: "Encore Fitness Studio — Buruburu, Nairobi" },
+      { property: "og:title", content: "Encore Fitness Studio — Your Fitness & Lifestyle Club, Buruburu" },
       {
         property: "og:description",
         content:
@@ -72,6 +72,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Encore Fitness Studio — Your Fitness & Lifestyle Club, Buruburu" },
+      { name: "description", content: "Encore Studio Hub is a full-stack web application for a fitness and lifestyle club." },
+      { property: "og:description", content: "Encore Studio Hub is a full-stack web application for a fitness and lifestyle club." },
+      { name: "twitter:description", content: "Encore Studio Hub is a full-stack web application for a fitness and lifestyle club." },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/07054663-3fd6-42f5-8d66-87f251f2bd68" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/07054663-3fd6-42f5-8d66-87f251f2bd68" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
