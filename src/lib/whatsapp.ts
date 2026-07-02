@@ -1,9 +1,10 @@
 export const WHATSAPP_NUMBER = "254757840844";
 export const MPESA_TILL = "9442965";
 
-export function waLink(message: string): string {
+export function waLink(message: string, phone?: string | null): string {
   const encoded = encodeURIComponent(message);
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`;
+  const num = (phone ?? WHATSAPP_NUMBER).replace(/[^\d]/g, "").replace(/^0/, "254");
+  return `https://wa.me/${num}?text=${encoded}`;
 }
 
 export const DAY_NAMES = ["", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
