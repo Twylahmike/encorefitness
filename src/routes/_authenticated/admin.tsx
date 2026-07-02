@@ -147,7 +147,7 @@ function Dashboard() {
 
   const today = new Date().toISOString().slice(0, 10);
   const todaysBookings = (bookings.data ?? []).filter((b) => b.session_date === today).length;
-  const pendingOrders = (orders.data ?? []).filter((o) => o.status === "new" || o.status === "pending").length;
+  const pendingOrders = (orders.data ?? []).filter((o) => o.status === "new").length;
   const pendingReviews = (reviews.data ?? []).filter((r) => !r.approved).length;
   const lowStock = (products.data ?? []).filter((p) => p.stock > 0 && p.stock <= 3).length;
 
