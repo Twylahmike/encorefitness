@@ -194,7 +194,7 @@ function BookingsPanel() {
 
   const updateStatus = useMutation({
     mutationFn: async ({ id, status }: { id: string; status: string }) => {
-      const { error } = await supabase.from("bookings").update({ status: status as "booked" | "attended" | "no_show" | "cancelled" }).eq("id", id);
+      const { error } = await supabase.from("bookings").update({ status: status as "upcoming" | "attended" | "no_show" | "cancelled" }).eq("id", id);
       if (error) throw error;
     },
     onSuccess: () => {
@@ -252,7 +252,7 @@ function BookingsPanel() {
                   </a>
                 ) : "—"}
               </span>,
-              <StatusPill key="s" value={r.status} options={["booked", "attended", "no_show", "cancelled"]}
+              <StatusPill key="s" value={r.status} options={["upcoming", "attended", "no_show", "cancelled"]}
                 onChange={(v) => updateStatus.mutate({ id: r.id, status: v })} />,
               <RowActions key="a" onDelete={() => del.mutate(r.id)} />,
             ];
@@ -518,7 +518,7 @@ function MembersPanel() {
 
   const updateProfile = useMutation({
     mutationFn: async ({ id, patch }: { id: string; patch: Record<string, unknown> }) => {
-      const { error } = await supabase.from("profiles").update(patch).eq("id", id);
+      const { error } = await supabase.from("profiles").update(patch as never).eq("id", id);
       if (error) throw error;
     },
     onSuccess: () => { qc.invalidateQueries({ queryKey: ["admin", "members"] }); toast.success("Member updated"); },
@@ -543,7 +543,7 @@ function MembersPanel() {
     <AdminTable
       headers={["Name", "Phone", "Tier", "Expiry", "Admin"]}
       rows={(q.data ?? []).map((m) => {
-        const roles = ((m.user_roles ?? []) as Array<{ role: string }>).map((r) => r.role);
+        const roles = (((m as { user_roles?: Array<{ role: string }> }).user_roles ?? []) as Array<{ role: string }>).map((r) => r.role);
         const isAdmin = roles.includes("admin");
         return [
           <span key="n" className="font-medium">{m.name || "—"}</span>,
@@ -583,10 +583,10 @@ function EventsPanel() {
         active: row.active ?? true,
       };
       if (row.id) {
-        const { error } = await supabase.from("events").update(payload).eq("id", row.id as string);
+        const { error } = await supabase.from("events").update(payload as never).eq("id", row.id as string);
         if (error) throw error;
       } else {
-        const { error } = await supabase.from("events").insert(payload);
+        const { error } = await supabase.from("events").insert(payload as never);
         if (error) throw error;
       }
     },
@@ -808,7 +808,7 @@ function StatusPill({ value, options, onChange }: { value: string; options: stri
   const color =
     value === "attended" || value === "delivered" || value === "confirmed" ? "bg-success/15 text-success" :
     value === "cancelled" || value === "no_show" ? "bg-destructive/10 text-destructive" :
-    value === "new" || value === "booked" ? "bg-accent/15 text-accent-foreground" :
+    value === "new" || value === "upcoming" ? "bg-accent/15 text-accent-foreground" :
     "bg-secondary text-foreground/70";
   return (
     <select value={value} onChange={(e) => onChange(e.target.value)}
