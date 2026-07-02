@@ -68,12 +68,22 @@ export const adminProductsQuery = queryOptions({
 export const adminMembersQuery = queryOptions({
   queryKey: ["admin", "members"],
   queryFn: async () => {
-    const { data, error } = await supabase
-      .from("profiles")
-      .select("id, name, phone, membership_tier, membership_expiry, created_at, user_roles(role)")
-      .order("created_at", { ascending: false });
-    if (error) throw error;
-    return data ?? [];
+    const [profilesRes, rolesRes] = await Promise.all([
+      supabase.from("profiles").select("id, name, phone, membership_tier, membership_expiry, created_at").order("created_at", { ascending: false }),
+      supabase.from("user_roles").select("user_id, role"),
+    ]);
+    if (profilesRes.error) throw profilesRes.error;
+    if (rolesRes.error) throw rolesRes.error;
+    const rolesByUser = new Map<string, string[]>();
+    for (const r of rolesRes.data ?? []) {
+      const arr = rolesByUser.get(r.user_id) ?? [];
+      arr.push(r.role);
+      rolesByUser.set(r.user_id, arr);
+    }
+    return (profilesRes.data ?? []).map((p) => ({
+      ...p,
+      user_roles: (rolesByUser.get(p.id) ?? []).map((role) => ({ role })),
+    }));
   },
 });
 
